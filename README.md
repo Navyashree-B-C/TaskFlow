@@ -1,12 +1,17 @@
 # TaskFlow
 
-FastAPI-native task docs, enqueue APIs, queue routing, and lifecycle tracking for Celery applications.
+FastAPI-native task docs, enqueue APIs, queue routing, and lifecycle
+tracking for Celery applications.
 
-TaskFlow v0.1 is an alpha developer tool. It helps teams make background tasks understandable and testable without building custom admin screens around Celery and Redis.
+TaskFlow v0.1 is an alpha developer tool. It helps teams make background
+tasks understandable and testable without building custom admin screens
+around Celery and Redis.
 
 ## Why TaskFlow
 
-FastAPI gives HTTP APIs automatic docs. Background tasks usually stay hidden in worker files, queue config, logs, and Redis state. TaskFlow adds a small control layer that lets developers answer:
+FastAPI gives HTTP APIs automatic docs. Background tasks usually stay hidden
+in worker files, queue config, logs, and Redis state. TaskFlow adds a small
+control layer that lets developers answer:
 
 - What background tasks exist?
 - What payload does each task accept?
@@ -47,7 +52,9 @@ Package-only install:
 pip install .
 ```
 
-For future PyPI publishing, the distribution name is planned as `taskflow-observer` because `taskflow` is already used on PyPI. The Python import remains:
+For future PyPI publishing, the distribution name is planned as
+`taskflow-observer` because `taskflow` is already used on PyPI. The Python
+import remains:
 
 ```python
 from taskflow import TaskFlow
@@ -72,7 +79,11 @@ class AddOutput(BaseModel):
 
 
 app = FastAPI()
-celery_app = Celery("example", broker="redis://localhost:6379/0", backend="redis://localhost:6379/0")
+celery_app = Celery(
+    "example",
+    broker="redis://localhost:6379/0",
+    backend="redis://localhost:6379/0",
+)
 
 taskflow = TaskFlow(
     app=app,
@@ -191,7 +202,9 @@ Example:
 ]
 ```
 
-If no worker is listening to a queue, Celery keeps the task queued. v0.1 does not inspect workers; use worker commands and Docker logs to verify worker setup.
+If no worker is listening to a queue, Celery keeps the task queued. v0.1 does
+not inspect workers; use worker commands and Docker logs to verify worker
+setup.
 
 ## Worker Command Generation
 

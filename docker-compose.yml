@@ -18,7 +18,14 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-    command: uvicorn examples.fastapi_celery.main:app --host 0.0.0.0 --port 8000 --reload
+    command:
+      - uvicorn
+      - examples.fastapi_celery.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
     volumes:
       - ./taskflow:/app/taskflow
       - ./examples:/app/examples
@@ -30,7 +37,14 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-    command: celery -A examples.fastapi_celery.celery_app worker --loglevel=info -Q default
+    command:
+      - celery
+      - -A
+      - examples.fastapi_celery.celery_app
+      - worker
+      - --loglevel=info
+      - -Q
+      - default
     volumes:
       - ./taskflow:/app/taskflow
       - ./examples:/app/examples
@@ -42,7 +56,14 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-    command: celery -A examples.fastapi_celery.celery_app worker --loglevel=info -Q reports
+    command:
+      - celery
+      - -A
+      - examples.fastapi_celery.celery_app
+      - worker
+      - --loglevel=info
+      - -Q
+      - reports
     volumes:
       - ./taskflow:/app/taskflow
       - ./examples:/app/examples

@@ -1,6 +1,7 @@
 # FastAPI + Celery Example
 
-This example shows how to mount TaskFlow into a FastAPI application and connect it to Celery with Redis.
+This example shows how to mount TaskFlow into a FastAPI application and
+connect it to Celery with Redis.
 
 ## Run With Docker Compose
 
