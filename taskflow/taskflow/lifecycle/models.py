@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from enum import StrEnum
+from enum import Enum
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -11,7 +11,7 @@ def utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-class TaskRunStatus(StrEnum):
+class TaskRunStatus(str, Enum):
     QUEUED = "QUEUED"
     PROCESSING = "PROCESSING"
     SUCCESS = "SUCCESS"
