@@ -1,0 +1,48 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: uvicorn examples.fastapi_celery.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./taskflow:/app/taskflow
+      - ./examples:/app/examples
+
+  worker-default:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: celery -A examples.fastapi_celery.celery_app worker --loglevel=info -Q default
+    volumes:
+      - ./taskflow:/app/taskflow
+      - ./examples:/app/examples
+
+  worker-reports:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: celery -A examples.fastapi_celery.celery_app worker --loglevel=info -Q reports
+    volumes:
+      - ./taskflow:/app/taskflow
+      - ./examples:/app/examples
