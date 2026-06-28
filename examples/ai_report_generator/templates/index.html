@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Report Generator</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TaskFlow v0.1 usage example</p>
+        <h1>AI Report Generator</h1>
+        <p class="subtitle">
+          Submit a report request, enqueue a Celery background job through
+          TaskFlow, and watch Redis-backed lifecycle state update in the UI.
+        </p>
+      </div>
+      <nav class="links" aria-label="TaskFlow links">
+        <a href="/taskflow">Dashboard</a>
+        <a href="/taskflow/docs">Task docs</a>
+        <a href="/taskflow/api/queues">Queues API</a>
+        <a href="/taskflow/api/workers/commands">Worker commands</a>
+      </nav>
+    </section>
+
+    <section class="grid">
+      <form class="card form-card" action="/reports" method="post">
+        <h2>Create report</h2>
+
+        {% if errors %}
+          <div class="error-box">
+            {% for error in errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <label for="topic">Topic</label>
+        <textarea id="topic" name="topic" rows="4" required minlength="5">{{ defaults.topic }}</textarea>
+
+        <label for="report_type">Report type</label>
+        <select id="report_type" name="report_type">
+          {% for option in ["Executive Summary", "Market Brief", "Risk Review"] %}
+            <option value="{{ option }}" {% if defaults.report_type == option %}selected{% endif %}>
+              {{ option }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <label for="tone">Tone</label>
+        <select id="tone" name="tone">
+          {% for option in ["Formal", "Strategic", "Operational"] %}
+            <option value="{{ option }}" {% if defaults.tone == option %}selected{% endif %}>
+              {{ option }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Generate report</button>
+      </form>
+
+      <section class="card">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Submit report request</li>
+          <li>TaskFlow enqueues task</li>
+          <li>Celery worker processes reports queue</li>
+          <li>Redis stores lifecycle state</li>
+          <li>Dashboard shows progress</li>
+        </ol>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Status</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page" data-run-id="{{ run.run_id }}">
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">TaskFlow run</p>
+        <h1>Report status</h1>
+        <p class="subtitle">This page polls TaskFlow lifecycle state every 2 seconds.</p>
+      </div>
+      <nav class="links" aria-label="TaskFlow links">
+        <a href="/">New report</a>
+        <a href="/taskflow">Dashboard</a>
+        <a href="/taskflow/docs">Task docs</a>
+        <a href="/taskflow/api/queues">Queues API</a>
+        <a href="/taskflow/api/workers/commands">Worker commands</a>
+      </nav>
+    </section>
+
+    <section class="card">
+      <div class="status-header">
+        <div>
+          <h2>{{ run.task_name }}</h2>
+          <p class="muted">Run ID: <code id="run-id">{{ run.run_id }}</code></p>
+        </div>
+        <span id="status-badge" class="badge {{ run.status.value | lower }}">
+          {{ run.status.value }}
+        </span>
+      </div>
+
+      <dl class="details">
+        <dt>Created</dt>
+        <dd id="created-at">{{ run.created_at }}</dd>
+        <dt>Started</dt>
+        <dd id="started-at">{{ run.started_at or "Pending" }}</dd>
+        <dt>Finished</dt>
+        <dd id="finished-at">{{ run.finished_at or "Pending" }}</dd>
+      </dl>
+    </section>
+
+    <section id="result-card" class="card {% if not run.result %}hidden{% endif %}">
+      <h2>Generated report</h2>
+      <article id="result-content"></article>
+    </section>
+
+    <section id="error-card" class="card error-card {% if not run.error %}hidden{% endif %}">
+      <h2>Error</h2>
+      <p id="error-message">{{ run.error or "" }}</p>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

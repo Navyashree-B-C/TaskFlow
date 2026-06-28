@@ -13,11 +13,4 @@ RUN pip install --no-cache-dir -e ".[dev]"
 
 EXPOSE 8000
 
-CMD [
-    "uvicorn",
-    "examples.fastapi_celery.main:app",
-    "--host",
-    "0.0.0.0",
-    "--port",
-    "8000"
-]
+CMD ["uvicorn", "examples.fastapi_celery.main:app", "--host", "0.0.0.0", "--port", "8000"]

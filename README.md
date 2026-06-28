@@ -282,6 +282,18 @@ Docker Compose starts:
 - Worker for `default`
 - Worker for `reports`
 
+## Validated Usage Example
+
+[AI Report Generator](examples/ai_report_generator/) demonstrates TaskFlow
+v0.1 with:
+
+- custom `reports` queue routing;
+- FastAPI form submission;
+- Celery background processing;
+- Redis lifecycle tracking;
+- TaskFlow dashboard visibility;
+- worker command guidance.
+
 ## Architecture Overview
 
 ```text
