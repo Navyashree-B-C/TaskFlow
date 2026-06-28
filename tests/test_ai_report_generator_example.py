@@ -11,9 +11,13 @@ EXAMPLE_DIR = Path(__file__).resolve().parents[1] / "examples" / "ai_report_gene
 sys.path.insert(0, str(EXAMPLE_DIR))
 
 
+def _openapi_paths(app) -> set[str]:
+    return set(app.openapi()["paths"].keys())
+
+
 def test_ai_report_generator_app_imports_and_mounts_taskflow() -> None:
     module = importlib.import_module("app")
-    paths = {route.path for route in module.app.routes}
+    paths = _openapi_paths(module.app)
 
     assert "/" in paths
     assert "/reports/{run_id}" in paths
