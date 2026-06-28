@@ -74,5 +74,8 @@ class TaskFlow:
             ),
             prefix=self.mount_path,
         )
-        self.app.include_router(create_dashboard_router(self.registry), prefix=self.mount_path)
+        self.app.include_router(
+            create_dashboard_router(self.registry, mount_path=self.mount_path),
+            prefix=self.mount_path,
+        )
         self._mounted = True

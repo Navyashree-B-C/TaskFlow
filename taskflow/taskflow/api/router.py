@@ -102,8 +102,12 @@ def create_api_router(
     return router
 
 
-def create_dashboard_router(registry: TaskRegistry) -> APIRouter:
+def create_dashboard_router(registry: TaskRegistry, mount_path: str = "/taskflow") -> APIRouter:
     router = APIRouter(tags=["TaskFlow Dashboard"])
+    normalized_mount = mount_path.rstrip("/") or "/taskflow"
+    if not normalized_mount.startswith("/"):
+        normalized_mount = f"/{normalized_mount}"
+    runs_api_url = f"{normalized_mount}/api/runs?limit=25"
 
     @router.get("", response_class=HTMLResponse, include_in_schema=False)
     @router.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -148,7 +152,7 @@ def create_dashboard_router(registry: TaskRegistry) -> APIRouter:
   </main>
   <script>
     async function loadRuns() {{
-      const response = await fetch('./api/runs?limit=25');
+      const response = await fetch('{runs_api_url}');
       const runs = await response.json();
       const body = document.getElementById('runs');
       body.innerHTML = runs.length ? runs.map(run => `

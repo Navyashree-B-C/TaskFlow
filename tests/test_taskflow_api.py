@@ -150,6 +150,7 @@ def test_dashboard_route_renders() -> None:
     assert response.status_code == 200
     assert "TaskFlow" in response.text
     assert "add" in response.text
+    assert "/taskflow/api/runs?limit=25" in response.text
 
 
 def test_task_docs_route_renders_registered_schema() -> None:
